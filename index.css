@@ -1,13 +1,68 @@
 body{
     padding: 0;
     margin: 0;
+    background-color: black;
     
 }
-.main-content{
+/* .main-content{
     display: flex;
     width: 100vw;
     height: 40px;
-    background-color: aqua;
     justify-content: space-evenly;
     align-items: center;
 }
+.main-content button{
+    background-color: aquamarine;
+    padding: 10px 35px;
+    border-radius: 8px;
+} */
+
+.top-bar{
+    height: 10vh;
+    background-color: rgb(0, 0, 0);
+
+    /* display: flex;
+    justify-content: space-evenly;
+    align-items: center; */
+    
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+
+    justify-items: center;
+    align-items: center;
+    
+
+    font-family: "Short Stack", cursive;
+    color: white;
+    font-size: 28px;
+    font-weight: 400;
+    font-style: normal;
+}
+.advantages-head {
+    border-left: 0px !important;
+} 
+.top-bar div{
+   border: 3px solid rgb(255, 255, 255);
+   border-right-width: 0px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: calc( 100% - 3px );
+   height: 100%;
+
+
+} 
+.main {
+    display: grid;
+    grid-template-columns: 1fr 3fr 1fr;
+}
+.main-content, .advantages-content, .disadvantages-content{
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-right: none;
+    width: calc(100% - 3px);
+    height: calc(90vh - 6px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
