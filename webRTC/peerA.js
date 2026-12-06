@@ -1,7 +1,10 @@
+import { hostChatSectionDOM, sendMessage } from "./peerAmessaging.js";
+
+
 const createOfferBtn = document.getElementById('create-offer-btn');
 const keyDisplay     = document.getElementById('key-from-host');
 const answerInHost   = document.getElementById('answer-in-host');
-const goBtn          = document.getElementById('go-btn');
+const acceptAnswerandGoBtn = document.getElementById('go-btn');
 
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
@@ -43,7 +46,7 @@ createOfferBtn.addEventListener('click', async () => {
   console.log('OFFER CODE:', keyDisplay.value);
 });
 
-goBtn.addEventListener('click', async () => {
+acceptAnswerandGoBtn.addEventListener('click', async () => {
   const { type, sdp } = decode(answerInHost.value);
   if (type !== 'answer') throw new Error('Not an answer code');
   
@@ -51,3 +54,6 @@ goBtn.addEventListener('click', async () => {
   console.log('answer applied');
 });
 
+// chat dom variables below
+
+hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory )};
