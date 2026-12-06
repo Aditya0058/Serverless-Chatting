@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serveless Chat</title>
+</head>
+<body>
+    <h1>You are joining</h1>
+    <section id="signaling">
+        <input type="text" id="textMessage" placeholder="Enter key">
+        <textarea id="answer-key" placeholder="Copy this answer back to host"></textarea>
+        <button id="join-btn">Join</button>
+        <script type="module" src="./webRTC/peerB.js"></script>
+    </section>
+    <section id="chat" >
+        <h2>Chat here</h2>
+        <div id="chat-history"></div>
+        <textarea id="textMessage" placeholder="Type your message here"></textarea>
+        <button id="sendmessageBtn">Send</button>
+    </section>
+</body>
+</html>

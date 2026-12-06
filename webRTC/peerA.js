@@ -46,7 +46,8 @@ createOfferBtn.addEventListener('click', async () => {
 goBtn.addEventListener('click', async () => {
   const { type, sdp } = decode(answerInHost.value);
   if (type !== 'answer') throw new Error('Not an answer code');
-
+  
   await pc.setRemoteDescription({ type: 'answer', sdp });
   console.log('answer applied');
 });
+
