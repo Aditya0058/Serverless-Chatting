@@ -4,14 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="index.css">
 </head>
 <body>
-    <a href="host.html">
-        <button class="hostchat" id="hostchat-btn">Host Chat</button>
-    </a>
-    <a href="peerB.html">
-        <button class="joinchat" id="joinchat-btn">Join Chat</button>
-    </a>
+    <h1 Project-Title>Serverless Chatting</h1>
+    <h3>
+        <ul>
+            <li>Chat with very low latency approx (500ms).</li>
+            <li>No need of any App or Extenstion.</li>
+            <li>Proper Ecryption layer via SRTP/DTLS.</li>
+        </ul>
+    </h3>
+    <div class="main-content">
+        <div class="hostingsection">
+            <a href="host.html">
+                <button class="hostchatBtn" id="hostchat-btn">Host Chat</button>
+            </a>
+        </div>
+        <div class="joingingsection">
+            <a href="peerB.html">
+                <button class="joinchatBtn" id="joinchat-btn">Join Chat</button>
+            </a>
+        </div>
+    </div>
        
     <script type="module" src="script.js"></script>
 </body>
