@@ -1,43 +1,47 @@
-export async function PeerBConnection(){
-    const configuration  = { iceServers: [{urls: 'stun:stun.l.google.com:19302'}]};
-    const peerB = new RTCPeerConnection(configuration);
-    
-    const hardcodeOffer = `
-        v=0
-        o=- 3703792276277281032 2 IN IP4 127.0.0.1
-        s=-
-        t=0 0
-        a=group:BUNDLE 0
-        a=extmap-allow-mixed
-        a=msid-semantic: WMS
-        m=application 9 UDP/DTLS/SCTP webrtc-datachannel
-        c=IN IP4 0.0.0.0
-        a=ice-ufrag:A7wc
-        a=ice-pwd:+7L7Ttoe76KwUiOu52PA3hTr
-        a=ice-options:trickle
-        a=fingerprint:sha-256 18:EB:7A:35:C0:1E:5B:1B:D1:C5:0F:F5:4F:81:CF:C8:BD:EC:F3:85:A4:D4:2C:BE:17:3C:46:43:B8:07:A8:10
-        a=setup:actpass
-        a=mid:0
-        a=sctp-port:5000
-        a=max-message-size:262144
-        `;
+const offerInput    = document.getElementById('textMessage');
+const joinBtn       = document.getElementById('join-btn');
+const answerDisplay = document.getElementById('answer-key'); // see HTML note below
 
-    peerB.setRemoteDescription(hardcodeOffer);
+const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
 
-    
-    await peerB.setLocalDescription({type: 'offer', sdp: hardcodeOffer});
-
-    const answer = await peerB.createAnswer();
-    await peerB.setLocalDescription(answer);
-    
-    
-
-    console.log(peerB.localDescription.sdp);
-
-    peerB.ondatachannel = (event) => {
-        console.log('Data channel created:', event.channel);
-    }
-        
-
-
+function waitForIceGathering(pc) {
+  if (pc.iceGatheringState === 'complete') return Promise.resolve();
+  return new Promise(resolve => {
+    const check = () => {
+      if (pc.iceGatheringState === 'complete') {
+        pc.removeEventListener('icegatheringstatechange', check);
+        resolve();
+      }
+    };
+    pc.addEventListener('icegatheringstatechange', check);
+  });
 }
+
+let pc = null;
+let dataChannel = null;
+
+joinBtn.addEventListener('click', async () => {
+  const { type, sdp } = decode(offerInput.value);
+  if (type !== 'offer') throw new Error('Not an offer code');
+
+  pc = new RTCPeerConnection({
+    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+  });
+  pc.onconnectionstatechange = () => console.log('connection:', pc.connectionState);
+
+  pc.ondatachannel = e => {
+    dataChannel = e.channel;
+    dataChannel.onopen    = () => { console.log('open'); dataChannel.send('hello from B'); };
+    dataChannel.onmessage = ev => console.log('got:', ev.data);
+  };
+
+  await pc.setRemoteDescription({ type: 'offer', sdp });
+
+  const answer = await pc.createAnswer();
+  await pc.setLocalDescription(answer);
+  await waitForIceGathering(pc);
+
+  answerDisplay.value = encode({ type: 'answer', sdp: pc.localDescription.sdp });
+  console.log('ANSWER CODE:', answerDisplay.value);
+});

@@ -1,49 +1,12 @@
-// export async function PeerAConnection(){
-//     const configuration = { iceServers: [{urls: 'stun:stun.l.google.com:19302'}] };
+const createOfferBtn = document.getElementById('create-offer-btn');
+const keyDisplay     = document.getElementById('key-from-host');
+const answerInHost   = document.getElementById('answer-in-host');
+const goBtn          = document.getElementById('go-btn');
 
-//     const peerA = new RTCPeerConnection(configuration);
-//     // const peerB = new RTCPeerConnection(configuration);
-    
-//     const dataChannel = peerA.createDataChannel('chat');
+const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
 
-//     const offer = await peerA.createOffer();
-//     await peerA.setLocalDescription(offer);
-    
-//     console.log(peerA.localDescription.sdp);
-//     // console.log(dataChannel);
-
-// }
-
-// getting all required dom
-
-// 
-const createOffer = document.getElementById('create-offer-btn');
-const keyDisplay = document.getElementById('key-from-host');
-const answerInHost = document.getElementById('answer-in-host');
-const goBtn = document.getElementById('go-btn');
-
-// creating peer connection first
-
-
-const pc = new RTCPeerConnection({
-    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
-});
-console.log(pc.connectionState);
-
-pc.onicecandidate = event => {
-    if(event.candidate){
-        sendMessage({ type: 'ice-candidate', candidate: event.candidate });
-    }
-}
-
-pc.onconnectionstatechange = () => {console.log(pc.connectionState)};
-
-
-
-let dataChannel = null;
-
-// helper functions
-function waitForIceGathering() {
+function waitForIceGathering(pc) {
   if (pc.iceGatheringState === 'complete') return Promise.resolve();
   return new Promise(resolve => {
     const check = () => {
@@ -55,41 +18,35 @@ function waitForIceGathering() {
     pc.addEventListener('icegatheringstatechange', check);
   });
 }
-const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
 
+let pc = null;
+let dataChannel = null;
 
-async function createOffeCode(){
-    const dc = pc.createDataChannel('chat');
-    dc.onopen = () => console.log('data channel open');
-    dc.onmessage = e => console.log('got:', e.data);
+createOfferBtn.addEventListener('click', async () => {
+  createOfferBtn.disabled = true;
+  keyDisplay.value = 'gathering ICE… (few seconds)';
 
-    const offer = await pc.createOffer();
-    await pc.setLocalDescription(offer);
-    await waitForIceGathering();
+  pc = new RTCPeerConnection({
+    iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
+  });
+  pc.onconnectionstatechange = () => console.log('connection:', pc.connectionState);
 
+  dataChannel = pc.createDataChannel('chat');
+  dataChannel.onopen    = () => console.log('data channel open');
+  dataChannel.onmessage = e  => console.log('got:', e.data);
 
-    const code = encode({ type: 'offer', sdp: pc.localDescription.sdp });
-    console.log(code);
-    return code;
-}
+  const offer = await pc.createOffer();
+  await pc.setLocalDescription(offer);
+  await waitForIceGathering(pc);
 
+  keyDisplay.value = encode({ type: 'offer', sdp: pc.localDescription.sdp });
+  console.log('OFFER CODE:', keyDisplay.value);
+});
 
-// making data channel
-function setUpDataChannel(channel){
-    dataChannel = channel;
+goBtn.addEventListener('click', async () => {
+  const { type, sdp } = decode(answerInHost.value);
+  if (type !== 'answer') throw new Error('Not an answer code');
 
-    channel.onopen = () => {
-        console.log('channel opened, now u can chat');
-    };
-    channel.onmessage = (event) => {
-        console.log(event.data);
-    };
-    channel.onclose = () =>{
-        console.log("channel CLOSED")
-    };
-}
-
-createOffer.addEventListener("click", createOffeCode);
-
-
+  await pc.setRemoteDescription({ type: 'answer', sdp });
+  console.log('answer applied');
+});
