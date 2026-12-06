@@ -1,4 +1,6 @@
-const offerInput    = document.getElementById('textMessage');
+import { hostChatSectionDOM, sendMessage } from "./peerBmessaging.js";
+
+const offerInput    = document.getElementById('key');
 const joinBtn       = document.getElementById('join-btn');
 const answerDisplay = document.getElementById('answer-key'); // see HTML note below
 
@@ -45,3 +47,7 @@ joinBtn.addEventListener('click', async () => {
   answerDisplay.value = encode({ type: 'answer', sdp: pc.localDescription.sdp });
   console.log('ANSWER CODE:', answerDisplay.value);
 });
+
+// chatting part
+
+hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel)};

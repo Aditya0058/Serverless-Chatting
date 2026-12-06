@@ -56,4 +56,5 @@ acceptAnswerandGoBtn.addEventListener('click', async () => {
 
 // chat dom variables below
 
-hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory )};
+hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel)};
+

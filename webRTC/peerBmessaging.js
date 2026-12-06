@@ -1,0 +1,14 @@
+export const hostChatSectionDOM = {
+    chatHistory: document.getElementById('chat-history'),   
+    textMessage: document.getElementById('textMessage'),
+    sendMessageBtn: document.getElementById('sendmessageBtn'),
+}
+
+export function sendMessage(messageTextArea, appendDiv, dataChannel){
+    const text = messageTextArea.value.trim()
+    if(!text || dataChannel?.readyState !== 'open') return;
+    appendDiv.insertAdjacentHTML('beforeend', `<div class="message-from-peerA">${text}</div>`);
+    messageTextArea.value = '';
+    dataChannel.send(text);
+
+}

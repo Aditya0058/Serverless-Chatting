@@ -4,7 +4,11 @@ export const hostChatSectionDOM = {
     sendMessageBtn: document.getElementById('sendmessageBtn'),
 }
 
-export function sendMessage(messageTextArea, appendDiv){
-    appendDiv.insertAdjacentHTML('beforeend', `<div class="message-from-peerA">${messageTextArea.value}</div>`);
-    messageTextArea.value = "";
+export function sendMessage(messageTextArea, appendDiv, dataChannel){
+    const text = messageTextArea.value.trim()
+    if(!text || dataChannel?.readyState !== 'open') return;
+    appendDiv.insertAdjacentHTML('beforeend', `<div class="message-from-peerA">${text}</div>`);
+    messageTextArea.value = '';
+    dataChannel.send(text);
+
 }
