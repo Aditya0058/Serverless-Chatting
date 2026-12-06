@@ -1,4 +1,4 @@
-import { hostChatSectionDOM, sendMessage } from "./peerBmessaging.js";
+import { ChatSectionDOM, sendMessage, receiveMessage} from "./peerBmessaging.js";
 
 const offerInput    = document.getElementById('key');
 const joinBtn       = document.getElementById('join-btn');
@@ -35,7 +35,7 @@ joinBtn.addEventListener('click', async () => {
   pc.ondatachannel = e => {
     dataChannel = e.channel;
     dataChannel.onopen    = () => { console.log('open'); dataChannel.send('hello from B'); };
-    dataChannel.onmessage = ev => console.log('got:', ev.data);
+    dataChannel.onmessage = (ev) => {receiveMessage(ChatSectionDOM.chatHistory, ev)};
   };
 
   await pc.setRemoteDescription({ type: 'offer', sdp });
@@ -50,4 +50,4 @@ joinBtn.addEventListener('click', async () => {
 
 // chatting part
 
-hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel)};
+ChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(ChatSectionDOM.textMessage, ChatSectionDOM.chatHistory , dataChannel)};

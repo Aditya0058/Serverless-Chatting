@@ -1,4 +1,4 @@
-import { hostChatSectionDOM, sendMessage } from "./peerAmessaging.js";
+import { hostChatSectionDOM, sendMessage, receiveMessage} from "./peerAmessaging.js";
 
 
 const createOfferBtn = document.getElementById('create-offer-btn');
@@ -36,7 +36,7 @@ createOfferBtn.addEventListener('click', async () => {
 
   dataChannel = pc.createDataChannel('chat');
   dataChannel.onopen    = () => console.log('data channel open');
-  dataChannel.onmessage = e  => console.log('got:', e.data);
+  dataChannel.onmessage = (e)  => {receiveMessage(hostChatSectionDOM.chatHistory, e)};
 
   const offer = await pc.createOffer();
   await pc.setLocalDescription(offer);
