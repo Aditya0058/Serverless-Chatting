@@ -55,6 +55,18 @@ acceptAnswerandGoBtn.addEventListener('click', async () => {
 });
 
 // chat dom variables below
+hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel);};
 
-hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel)};
 
+const copyBtn = document.getElementById('copyBtn');
+copyBtn.addEventListener("click", async ()=>{
+    await navigator.clipboard.writeText(keyDisplay.value);
+})
+
+const instructionPage = document.getElementById('signaling')
+const chat = document.getElementById('chat');
+acceptAnswerandGoBtn.addEventListener("click", ()=>{
+    instructionPage.style.display = 'none';
+    chat.style.display = revert;
+
+})

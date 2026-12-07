@@ -33,12 +33,6 @@ body{
     display: flex;
 
 }
-.close-btn-div{
-    position: relative;
-    top: 0;
-    right: 0;
-
-}
 #chat{
     display: none;
 }
@@ -47,8 +41,29 @@ body{
     display: flex;
     flex-direction: column;
     padding: 20px;
+    gap: 15px;
 
 }
 .instructions{
     padding: 20px;
+}
+.instructions p{
+    padding: 10px;
+}
+
+#create-offer-btn, #go-btn{
+    padding: 12px;
+    border-radius: 200px;
+}
+#key-from-host, .ansewer-in-host {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 12px;
+
+}
+#copyBtn{
+    border-radius: 14px;
+    width: 50%;
+    align-self: center;
+    padding: 5px;
 }
