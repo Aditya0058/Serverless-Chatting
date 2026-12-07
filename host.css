@@ -22,6 +22,7 @@ body{
     height: 80vh;
     justify-self: center;
     align-self: center;
+    position: absolute;
 
 }
 .top-bar{
@@ -32,9 +33,11 @@ body{
     display: flex;
 
 }
+.close-btn-div{
+    position: relative;
+    top: 0;
+    right: 0;
 
-.close-btn{
-    padding-left: 10;
 }
 #chat{
     display: none;
