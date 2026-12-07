@@ -5,17 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Serverlesss Chat</title>
     <link rel="stylesheet" href="host.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Short+Stack&display=swap" rel="stylesheet">
 </head>
 <body>  
     
 
     <section id="signaling">
-        <button id="create-offer-btn">Create Offer</button>
-        <textarea class="key-from-host" id="key-from-host" placeholder="Key will be displayed here"></textarea>
-        <textarea class="ansewer-in-host" id="answer-in-host"placeholder="Paste answer here"></textarea>
-        <button class="go-btn" id="go-btn">Accept Answer & Go Now</button>
+        <div class="top-bar">
+            <h1 class="info-page-heading">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 9C21.66667 10.11111 21.66667 13.88889 19 15C20.21895 17.55228 17.55228 20.21895 15 19C13.88889 21.66667 10.11111 21.66667 9 19C6.44772 20.21895 3.78105 17.55228 5 15C2.33333 13.88889 2.33333 10.11111 5 9C3.78105 6.44772 6.44772 3.78105 9 5C10.11111 2.33333 13.88889 2.33333 15 5C17.55228 3.78105 20.21895 6.44772 19 9ZM12 8H12.01M12 11V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg> 
+                Steps to follow
+            </h1>
+            <button class="close-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 3L21 21M21 3L3 21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="main-content">
+            <div class="instructions">
+                <p>what are u doing?</p>
+            </div>
+            <div class="controls">
+                <button id="create-offer-btn">Create Offer</button>
+                <textarea class="key-from-host" id="key-from-host" placeholder="Key will be displayed here"></textarea>
+                <textarea class="ansewer-in-host" id="answer-in-host"placeholder="Paste answer here"></textarea>
+                <button class="go-btn" id="go-btn">Accept Answer & Go Now</button>
+            </div>
+        </div>
     </section>
-    <section id="chat" >
+    <section id="chat">
         <h2>Chat here</h2>
         <div id="chat-history"></div>
         <textarea id="textMessage" placeholder="Type your message here"></textarea>
