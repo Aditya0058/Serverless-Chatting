@@ -7,6 +7,7 @@ const copybtn         = document.getElementById('copyBtn');
 const instructionPage = document.getElementById('signaling');
 const chat            = document.getElementById('chat');
 const startChating    = document.getElementById('startChating');
+const connectionStateTopBar = document.getElementById('connection-state-chat');
 
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
@@ -34,7 +35,10 @@ joinBtn.addEventListener('click', async () => {
   pc = new RTCPeerConnection({
     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
   });
-  pc.onconnectionstatechange = () => console.log('connection:', pc.connectionState);
+  pc.onconnectionstatechange = () => {
+      console.log('connection:', pc.connectionState); 
+      connectionStateTopBar.innerHTML = `Connection State: ${pc.connectionState}`
+    }
 
   pc.ondatachannel = e => {
     dataChannel = e.channel;

@@ -1,149 +1,231 @@
-*{
+* {
     padding: 0;
     margin: 0;
+    box-sizing: border-box;
     font-family: "Short Stack", cursive;
-    color:aliceblue;
-}
-body{
-    background-color: black; 
-    display: flex;
-    flex-direction: column;  
-    height: 100vh;
-    width: 100vw;
-}
-#signaling{
-    background-color: rgb(0, 0, 0);
-    margin-top: 4%;
-    width: 80vw;
-    height: 80vh;
-    justify-self: center;
-    align-self: center;
-    position: absolute;
+    color: aliceblue;
 }
 
-#chat{
-    display: none;
-}
-.chat-top-bar{
-    padding: 20px;
-    font-family: 'Courier New', Courier, monospace;
-    max-width: 100%;
-    display: flex;
-    justify-content: space-between;
-}
-
-
-.top-bar{
-    justify-self: center;
-    padding: 20px;
-    font-family: 'Courier New', Courier, monospace;
-    max-width: 100%;
-    display: flex;
-    position: relative;
-
-}
-
-.controls{
+body {
+    background-color: black;
     display: flex;
     flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
+}
+
+
+#signaling {
+    background-color: rgb(0, 0, 0);
+    width: 80vw;
+    max-width: 900px;
+    height: 80vh;
+    margin: 4vh auto 0;
+    padding: 24px 32px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.top-bar {
+    font-family: 'Courier New', Courier, monospace;
     padding: 20px;
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+.instructions {
+    padding: 20px 10px;
+}
+
+.instructions p {
+    padding: 8px 0;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.controls {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 10px;
     gap: 15px;
-
-}
-.instructions{
-    padding: 20px;
-}
-.instructions p{
-    padding: 10px;
 }
 
-#key{
+#key,
+#answer-key,
+#key-from-host,
+#answer-in-host {
     width: 100%;
     min-height: 50px;
-    /* border-radius: 12px; */
     border-radius: 4px;
     background-color: black;
+    border: 1px solid #2a2a2a;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+    resize: none;
+    outline: none;
+    margin-top: 20px;
+    transition: border-color 0.15s;
 }
 
+#key:focus,
+#answer-key:focus,
+#key-from-host:focus,
+#answer-in-host:focus {
+    border-color: aliceblue;
+}
 
-#answer-key, #copyBtn, #join-btn, #startChating{
+#copyBtn,
+#join-btn,
+#startChating,
+#create-offer-btn,
+#go-btn {
     width: 50%;
     min-height: 50px;
     border-radius: 4px;
     background-color: black;
+    border: 1px solid #2a2a2a;
     cursor: pointer;
     margin-top: 20px;
     align-self: center;
+    font-size: 0.95rem;
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+#copyBtn:hover:not(:disabled),
+#join-btn:hover,
+#startChating:hover,
+#create-offer-btn:hover:not(:disabled),
+#go-btn:hover {
+    background-color: rgb(20, 20, 20);
+    border-color: aliceblue;
+}
+
+#copyBtn:disabled,
+#create-offer-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 
+#chat {
+    display: none;
+    width: 100%;
+    height: 100vh;
+}
 
-.chat-top-bar{
+.chat-top-bar {
+    font-family: 'Courier New', Courier, monospace;
+    padding: 0 20px;
+    height: 60px;
     display: flex;
     justify-content: space-between;
-    padding: 10px;
+    align-items: center;
 }
-#chat-history{
-    width: 100vw;
-    height: calc(100vh - 50px);
+
+#chat-history {
+    height: calc(100vh - 60px);
     display: flex;
     flex-direction: column;
-    justify-content: center;
-
 }
-#chatBox{
-    
-    background-color: rgb(0, 0, 0);
-    /* padding: 20px; */
-    margin: 14px;
+
+.messages-here {
+    flex: 1;
+    overflow-y: auto;
     display: flex;
-    width: 30%;
-    height: 10%;
-    justify-content: space-between;
-
-    align-self: center;
-    gap: 20px;
-    border-radius: 8px;
-
+    flex-direction: column;
+    padding: 10px 20px;
+    gap: 8px;
 }
-#textMessage{
-    width: 100%;
+
+.message-to-peerA,
+.message-from-peerB {
+    align-self: flex-end;
+    max-width: 70%;
+    padding: 8px 12px;
+    background-color: rgb(62, 63, 63);
+    border-radius: 8px;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+.message-to-peerB,
+.message-from-peerA {
+    align-self: flex-start;
+    max-width: 70%;
+    padding: 8px 12px;
+    background-color: rgb(62, 63, 63);
+    border-radius: 8px;
+    word-wrap: break-word;
+    font-size: 0.95rem;
+}
+
+#chatBox {
+    background-color: rgb(0, 0, 0);
+    margin: 14px auto;
+    display: flex;
+    width: min(600px, 80%);
+    min-height: 52px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-radius: 8px;
+    border: 1px solid #222;
+    padding: 0 12px;
+    flex-shrink: 0;
+    transition: border-color 0.15s;
+}
+
+#chatBox:focus-within {
+    border-color: #444;
+}
+
+#textMessage {
+    flex: 1;
     height: 100%;
+    min-height: 50px;
+    max-height: 100px;
     background-color: black;
     border: none;
     resize: none;
+    outline: none;
+    padding: 12px 4px;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
-#sendmessageBtn{
+
+#sendmessageBtn {
     background-color: black;
     border: none;
     height: 33px;
-
+    padding: 0 10px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.15s;
 }
 
 #sendmessageBtn:hover {
-    background-color:rgb(47, 48, 48);
+    background-color: rgb(47, 48, 48);
 }
 
-.messages-here{
-    background-color: rgb(0, 0, 0);
-    width: 90%;
-    height: 80%;
-    align-self: center;
-    display: flex;
-    flex-direction: column;
+.messages-here::-webkit-scrollbar,
+#signaling::-webkit-scrollbar {
+    width: 6px;
 }
 
-.message-to-peerA, .message-from-peerB{
-    align-self: flex-end;
-    margin: 18px;
-    padding: 8px;
-    background-color: rgb(62, 63, 63);
-    border-radius: 8px;
+.messages-here::-webkit-scrollbar-track,
+#signaling::-webkit-scrollbar-track {
+    background: transparent;
 }
-.message-to-peerB, .message-from-peerA{
-    align-self: flex-start;
-    margin: 18px;
-    padding: 8px;
-    background-color: rgb(62, 63, 63);
-    border-radius: 8px;
+
+.messages-here::-webkit-scrollbar-thumb,
+#signaling::-webkit-scrollbar-thumb {
+    background-color: #333;
+    border-radius: 3px;
+}
+
+.messages-here::-webkit-scrollbar-thumb:hover,
+#signaling::-webkit-scrollbar-thumb:hover {
+    background-color: #444;
 }

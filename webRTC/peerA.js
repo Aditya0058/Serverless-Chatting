@@ -6,6 +6,7 @@ const keyDisplay     = document.getElementById('key-from-host');
 const answerInHost   = document.getElementById('answer-in-host');
 const acceptAnswerandGoBtn = document.getElementById('go-btn');
 const connectionStateDiv = document.getElementById('connectionState-div');
+const connectionStateTopBar = document.getElementById('connection-state-chat');
 
 
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
@@ -83,7 +84,11 @@ createOfferBtn.addEventListener('click', async () => {
     iceCandidatePoolSize: 2,
     bundlePolicy: 'max-bundle'
   });
-  pc.onconnectionstatechange = () => console.log('connection:', pc.connectionState);
+    pc.onconnectionstatechange = () => {
+      console.log('connection:', pc.connectionState); 
+      connectionStateTopBar.innerHTML = `Connection State: ${pc.connectionState}`
+    }
+
 
   dataChannel = pc.createDataChannel('chat');
   dataChannel.onopen    = () => console.log('data channel open');
