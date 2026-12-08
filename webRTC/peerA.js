@@ -28,6 +28,14 @@ let dataChannel = null;
 const copyBtn = document.getElementById('copyBtn');
 copyBtn.disabled = true;
 
+// acceptAnswerandGoBtn.disabled = true;
+
+// function updateAcceptBtn(){
+//     if(pc.onconnectionstatechange === 'connected'){
+//         acceptAnswerandGoBtn.disabled = false;
+//     }
+// }
+
 function updateCopyBtn(){
     if(pc && pc.iceGatheringState === 'complete'){
         copyBtn.disabled = false;
@@ -82,6 +90,8 @@ hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDO
 
 const instructionPage = document.getElementById('signaling')
 const chat = document.getElementById('chat');
+
+
 acceptAnswerandGoBtn.addEventListener("click", async ()=>{
     await console.log(pc.connectionState);
     
