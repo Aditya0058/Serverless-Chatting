@@ -1,5 +1,5 @@
 export const hostChatSectionDOM = {
-    chatHistory: document.getElementById('chat-history'),   
+    chatHistory: document.getElementById('messages-here'),   
     textMessage: document.getElementById('textMessage'),
     sendMessageBtn: document.getElementById('sendmessageBtn'),
 }
