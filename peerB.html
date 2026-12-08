@@ -5,19 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Serveless Chat</title>
     <link rel="stylesheet" href="peerB.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Short+Stack&display=swap" rel="stylesheet">
+    
 </head>
 <body>
-    <h1>You are joining</h1>
     <section id="signaling">
-        <input type="text" id="key" placeholder="Enter key">
-        <textarea id="answer-key" placeholder="Copy this answer back to host"></textarea>
-        <button id="join-btn">Join</button>
+        <div class="top-bar">
+            <h1>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 9C21.66667 10.11111 21.66667 13.88889 19 15C20.21895 17.55228 17.55228 20.21895 15 19C13.88889 21.66667 10.11111 21.66667 9 19C6.44772 20.21895 3.78105 17.55228 5 15C2.33333 13.88889 2.33333 10.11111 5 9C3.78105 6.44772 6.44772 3.78105 9 5C10.11111 2.33333 13.88889 2.33333 15 5C17.55228 3.78105 20.21895 6.44772 19 9ZM12 8H12.01M12 11V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                You are joining
+            </h1>
+        </div>
+        <div class="main-content">
+            <div class="instructions">
+                <p>1. Ask your host to share Chat key.</p>
+                <p>2. Paste that key below in 'Enter Key' textarea</p>
+            </div>
+            <div class="controls">
+                <input type="text" id="key" placeholder="Enter key">
+                <p>3. Click 'Get answer key and Request Chat' button below.</p>
+                <button id="join-btn">Get Answer Key and Request Chat</button>
+                <p>4. Answer Key will appear here, Copy it and send to host and ask them for pasting it into thier Answer Key section.</p>
+                <textarea id="answer-key" placeholder="Copy this answer back to host"></textarea>
+                <button id="copyBtn">Copy Answer Key</button>
+                <p>5. Click lets go (only after every other steps are followed).</p>
+                <button id="startChating">Lets go</button>
+            </div>
+        </div>
+        <div id="connectionState-div"></div>
     </section>
     <section id="chat" >
-        <h2>Chat here</h2>
-        <div id="chat-history"></div>
-        <textarea id="textMessage" placeholder="Type your message here"></textarea>
-        <button id="sendmessageBtn">Send</button>
+        <div class="chat-top-bar">
+            <h2>You are Peer B</h2>
+            <div class="connection-state-chat">Connection State</div>
+        </div>
+        <div id="chat-history">
+            <div class="messages-here" id="messages-here">
+                <!-- <div class="message-to-peerB">Hi there</div>
+                <div class="message-to-peerA">Hola!</div> --> 
+
+            </div>
+            <div id="chatBox">
+                <textarea id="textMessage" placeholder="Type your message here"></textarea>
+                <button id="sendmessageBtn">
+                    <svg width="35" height="35" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 5C3 3.89543 3.89543 3 5 3H19C20.10457 3 21 3.89543 21 5V19C21 20.10457 20.10457 21 19 21H5C3.89543 21 3 20.10457 3 19ZM11 9H15V13M15 9L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>    
+        </div>
     </section>
 
     

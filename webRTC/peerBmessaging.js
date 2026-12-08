@@ -2,6 +2,8 @@ export const ChatSectionDOM = {
     chatHistory: document.getElementById('messages-here'),   
     textMessage: document.getElementById('textMessage'),
     sendMessageBtn: document.getElementById('sendmessageBtn'),
+    
+
 }
 
 export function sendMessage(messageTextArea, appendDiv, dataChannel){

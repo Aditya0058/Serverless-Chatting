@@ -23,7 +23,6 @@ body{
     justify-self: center;
     align-self: center;
     position: absolute;
-    display: none;
 
 }
 .top-bar{
@@ -70,9 +69,9 @@ body{
     padding: 5px;
     background-color: black;
 }
-/* #chat{
+#chat{
     display: none; 
-} */
+}
 /* Chat Section */
 
 .chat-top-bar{
@@ -122,7 +121,7 @@ body{
 }
 
 .messages-here{
-    background-color: rgb(45, 45, 45);
+    background-color: rgb(0, 0, 0);
     width: 90%;
     height: 80%;
     align-self: center;
@@ -130,8 +129,15 @@ body{
     flex-direction: column;
 }
 
-.message-to-peerB{
+.message-to-peerB, .message-from-peerA{
     align-self: flex-end;
+    margin: 18px;
+    padding: 8px;
+    background-color: rgb(62, 63, 63);
+    border-radius: 8px;
+}
+.message-to-peerA, .message-from-peerB{
+    align-self: flex-start;
     margin: 18px;
     padding: 8px;
     background-color: rgb(62, 63, 63);

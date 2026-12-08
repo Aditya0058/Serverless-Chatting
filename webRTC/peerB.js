@@ -1,8 +1,12 @@
 import { ChatSectionDOM, sendMessage, receiveMessage} from "./peerBmessaging.js";
 
-const offerInput    = document.getElementById('key');
-const joinBtn       = document.getElementById('join-btn');
-const answerDisplay = document.getElementById('answer-key'); // see HTML note below
+const offerInput      = document.getElementById('key');
+const joinBtn         = document.getElementById('join-btn');
+const answerDisplay   = document.getElementById('answer-key'); // see HTML note below
+const copybtn         = document.getElementById('copyBtn');
+const instructionPage = document.getElementById('signaling');
+const chat            = document.getElementById('chat');
+const startChating   = document.getElementById('startChating');
 
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
@@ -47,6 +51,15 @@ joinBtn.addEventListener('click', async () => {
   answerDisplay.value = encode({ type: 'answer', sdp: pc.localDescription.sdp });
   console.log('ANSWER CODE:', answerDisplay.value);
 });
+
+copybtn.addEventListener("click", async ()=>{
+        await navigator.clipboard.writeText(answerDisplay.value);
+})
+
+startChating.addEventListener("click", ()=>{
+        instructionPage.style.display = 'none';
+        chat.style.setProperty('display', 'block', 'important');
+})
 
 // chatting part
 

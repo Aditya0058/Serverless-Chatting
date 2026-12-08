@@ -102,7 +102,10 @@ createOfferBtn.addEventListener('click', async () => {
 });
 
 copyBtn.addEventListener("click", async ()=>{
-    if(pc && keyDisplay.value && pc.iceGatheringState === "complete"){
+    // if(pc && keyDisplay.value && pc.iceGatheringState === "complete"){
+    //     await navigator.clipboard.writeText(keyDisplay.value);
+    // }
+    if(keyDisplay.value){
         await navigator.clipboard.writeText(keyDisplay.value);
     }
 })
