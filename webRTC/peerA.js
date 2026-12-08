@@ -11,18 +11,6 @@ const connectionStateDiv = document.getElementById('connectionState-div');
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
 
-// function waitForIceGathering(pc) {
-//   if (pc.iceGatheringState === 'complete') return Promise.resolve();
-//   return new Promise(resolve => {
-//     const check = () => {
-//       if (pc.iceGatheringState === 'complete') {
-//         pc.removeEventListener('icegatheringstatechange', check);
-//         resolve();
-//       }
-//     };
-//     pc.addEventListener('icegatheringstatechange', check);
-//   });
-// }
 
 function waitForIceGathering(pc, timeoutMs = 4000) {
   return new Promise((resolve) => {
@@ -73,13 +61,6 @@ let dataChannel = null;
 const copyBtn = document.getElementById('copyBtn');
 copyBtn.disabled = true;
 
-// acceptAnswerandGoBtn.disabled = true;
-
-// function updateAcceptBtn(){
-//     if(pc.onconnectionstatechange === 'connected'){
-//         acceptAnswerandGoBtn.disabled = false;
-//     }
-// }
 
 function updateCopyBtn(){
     if(pc && pc.iceGatheringState === 'complete'){
@@ -94,33 +75,6 @@ function updateConnectionStateDiv(){
     connectionStateDiv.textContent = `connectionState: ${pc.connectionState}`
 }
 
-
-// createOfferBtn.addEventListener('click', async () => {
-//   createOfferBtn.disabled = true;
-//   copyBtn.disabled = true;
-//   keyDisplay.value = 'gathering ICE… (few seconds)';
-
-//   pc = new RTCPeerConnection({
-//     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
-//   });
-//   pc.onconnectionstatechange = () => {
-//     console.log('connection:', pc.connectionState);
-//     updateConnectionStateDiv();
-//   };
-//   pc.addEventListener('iceGatheringState', updateCopyBtn);
-
-//   dataChannel = pc.createDataChannel('chat');
-//   dataChannel.onopen    = () => console.log('data channel open');
-//   dataChannel.onmessage = (e)  => {receiveMessage(hostChatSectionDOM.chatHistory, e)};
-
-//   const offer = await pc.createOffer();
-//   await pc.setLocalDescription(offer);
-//   await waitForIceGathering(pc);
-
-//   keyDisplay.value = encode({ type: 'offer', sdp: pc.localDescription.sdp });
-//   console.log('OFFER CODE:', keyDisplay.value);
-//   updateCopyBtn();
-// });
 
 createOfferBtn.addEventListener('click', async () => {
   createOfferBtn.disabled = true;
