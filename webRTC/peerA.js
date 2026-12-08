@@ -25,14 +25,29 @@ function waitForIceGathering(pc) {
 let pc = null;
 let dataChannel = null;
 
+const copyBtn = document.getElementById('copyBtn');
+copyBtn.disabled = true;
+
+function updateCopyBtn(){
+    if(pc && pc.iceGatheringState === 'complete'){
+        copyBtn.disabled = false;
+    }else{
+        copyBtn.disabled = true;
+    }
+    // copyBtn.disabled = pc.iceGatheringState !== 'complete';
+}
+
+
 createOfferBtn.addEventListener('click', async () => {
   createOfferBtn.disabled = true;
+  copyBtn.disabled = true;
   keyDisplay.value = 'gathering ICE… (few seconds)';
 
   pc = new RTCPeerConnection({
     iceServers: [{ urls: 'stun:stun.l.google.com:19302' }]
   });
   pc.onconnectionstatechange = () => console.log('connection:', pc.connectionState);
+  pc.addEventListener('iceGatheringState', updateCopyBtn);
 
   dataChannel = pc.createDataChannel('chat');
   dataChannel.onopen    = () => console.log('data channel open');
@@ -44,7 +59,14 @@ createOfferBtn.addEventListener('click', async () => {
 
   keyDisplay.value = encode({ type: 'offer', sdp: pc.localDescription.sdp });
   console.log('OFFER CODE:', keyDisplay.value);
+  updateCopyBtn();
 });
+
+copyBtn.addEventListener("click", async ()=>{
+    if(pc && keyDisplay.value && pc.iceGatheringState === "complete"){
+        await navigator.clipboard.writeText(keyDisplay.value);
+    }
+})
 
 acceptAnswerandGoBtn.addEventListener('click', async () => {
   const { type, sdp } = decode(answerInHost.value);
@@ -58,15 +80,11 @@ acceptAnswerandGoBtn.addEventListener('click', async () => {
 hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel);};
 
 
-const copyBtn = document.getElementById('copyBtn');
-copyBtn.addEventListener("click", async ()=>{
-    await navigator.clipboard.writeText(keyDisplay.value);
-})
-
 const instructionPage = document.getElementById('signaling')
 const chat = document.getElementById('chat');
-acceptAnswerandGoBtn.addEventListener("click", ()=>{
+acceptAnswerandGoBtn.addEventListener("click", async ()=>{
+    await console.log(pc.connectionState);
+    
     instructionPage.style.display = 'none';
-    chat.style.display = revert;
-
+    chat.style.setProperty('display', 'block', 'important');
 })
