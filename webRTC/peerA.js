@@ -26,8 +26,6 @@ function waitForIceGathering(pc, timeoutMs = 4000) {
 
     const onCandidate = (e) => {
       if (e.candidate) {
-        // We have at least one candidate; give a brief moment for others
-        // then resolve. For localhost/host candidates you can resolve immediately.
         setTimeout(() => {
           cleanup();
           resolve();
@@ -68,7 +66,6 @@ function updateCopyBtn(){
     }else{
         copyBtn.disabled = true;
     }
-    // copyBtn.disabled = pc.iceGatheringState !== 'complete';
 }
 
 function updateConnectionStateDiv(){
@@ -102,9 +99,6 @@ createOfferBtn.addEventListener('click', async () => {
 });
 
 copyBtn.addEventListener("click", async ()=>{
-    // if(pc && keyDisplay.value && pc.iceGatheringState === "complete"){
-    //     await navigator.clipboard.writeText(keyDisplay.value);
-    // }
     if(keyDisplay.value){
         await navigator.clipboard.writeText(keyDisplay.value);
     }
@@ -118,9 +112,36 @@ acceptAnswerandGoBtn.addEventListener('click', async () => {
   console.log('answer applied');
 });
 
-// chat dom variables below
-hostChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(hostChatSectionDOM.textMessage, hostChatSectionDOM.chatHistory , dataChannel);};
 
+function trySendMessage() {
+  const input = hostChatSectionDOM.textMessage;
+  if (!input) return;
+
+  if (!input.value.trim()) return;
+
+  // make sure the channel is actually usable
+  if (!dataChannel || dataChannel.readyState !== 'open') {
+    console.warn('Data channel is not open yet — message not sent.');
+    return;
+  }
+
+  sendMessage(input, hostChatSectionDOM.chatHistory, dataChannel);
+
+  input.focus();
+}
+
+hostChatSectionDOM.sendMessageBtn.onclick = trySendMessage;
+
+hostChatSectionDOM.textMessage.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+
+  if (e.isComposing || e.keyCode === 229) return;
+
+  if (e.shiftKey) return;
+
+  e.preventDefault();
+  trySendMessage();
+});
 
 const instructionPage = document.getElementById('signaling')
 const chat = document.getElementById('chat');
@@ -133,4 +154,6 @@ acceptAnswerandGoBtn.addEventListener("click", async ()=>{
     
     instructionPage.style.display = 'none';
     chat.style.setProperty('display', 'block', 'important');
+
+    hostChatSectionDOM.textMessage?.focus();
 })

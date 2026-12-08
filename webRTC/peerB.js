@@ -6,7 +6,7 @@ const answerDisplay   = document.getElementById('answer-key'); // see HTML note 
 const copybtn         = document.getElementById('copyBtn');
 const instructionPage = document.getElementById('signaling');
 const chat            = document.getElementById('chat');
-const startChating   = document.getElementById('startChating');
+const startChating    = document.getElementById('startChating');
 
 const encode = obj => btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
 const decode = str => JSON.parse(decodeURIComponent(escape(atob(str.trim()))));
@@ -39,7 +39,7 @@ joinBtn.addEventListener('click', async () => {
   pc.ondatachannel = e => {
     dataChannel = e.channel;
     dataChannel.onopen    = () => { console.log('open'); dataChannel.send('hello from B'); };
-    dataChannel.onmessage = (ev) => {receiveMessage(ChatSectionDOM.chatHistory, ev)};
+    dataChannel.onmessage = (ev) => { receiveMessage(ChatSectionDOM.chatHistory, ev); };
   };
 
   await pc.setRemoteDescription({ type: 'offer', sdp });
@@ -52,15 +52,42 @@ joinBtn.addEventListener('click', async () => {
   console.log('ANSWER CODE:', answerDisplay.value);
 });
 
-copybtn.addEventListener("click", async ()=>{
-        await navigator.clipboard.writeText(answerDisplay.value);
-})
+copybtn.addEventListener("click", async () => {
+  await navigator.clipboard.writeText(answerDisplay.value);
+});
 
-startChating.addEventListener("click", ()=>{
-        instructionPage.style.display = 'none';
-        chat.style.setProperty('display', 'block', 'important');
-})
+startChating.addEventListener("click", () => {
+  instructionPage.style.display = 'none';
+  chat.style.setProperty('display', 'block', 'important');
+  ChatSectionDOM.textMessage?.focus();
+});
 
-// chatting part
 
-ChatSectionDOM.sendMessageBtn.onclick = () => {sendMessage(ChatSectionDOM.textMessage, ChatSectionDOM.chatHistory , dataChannel)};
+function trySendMessage() {
+  const input = ChatSectionDOM.textMessage;
+  if (!input) return;
+
+  if (!input.value.trim()) return;
+
+  if (!dataChannel || dataChannel.readyState !== 'open') {
+    console.warn('Data channel is not open yet — message not sent.');
+    return;
+  }
+
+  sendMessage(input, ChatSectionDOM.chatHistory, dataChannel);
+
+  input.focus();
+}
+
+ChatSectionDOM.sendMessageBtn.onclick = trySendMessage;
+
+ChatSectionDOM.textMessage.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+
+  if (e.isComposing || e.keyCode === 229) return;
+
+  if (e.shiftKey) return;
+
+  e.preventDefault();
+  trySendMessage();
+});
