@@ -1,23 +1,15 @@
-# Serverless Chat (WebRTC, manual signaling)
+# Serverless Chat App 
+It basically connects two peers with direct connenction without requirement of any server running continuously.
 
-It is a broswer based chat-web-app through which u can talk directly to your friend without server, Which is possible becuase if WebRTC.
+Host starts server and follows instruction on screen and connects to another peer for chatting.
 
-# Features
-- Direct peer-to-peer chat over WebRTC RTCDataChannel
 
-- No signaling server — offer/answer exchanged as base64 codes
+- This uses WebRTC for direct connection between two browsers
+- It has cool interface for chating.
+- ICE Gathering : It means first interactive connectivity establishment  ---- and that first connectivity is capped at ~4 seconds so the app never stucks if STUN server is slow or unreachable - so this makes appp functionality faster because we are no longer waiting for stun server to reply.
 
-- ICE gathering is capped at ~4s so you're never stuck waiting on a slow STUN server
+- And the offers/answers binary are in base64 code. So, the exchanging of this code becomes easier.
 
-- Enter to send, Shift+Enter for newline, IME-safe (won't fire mid-composition for CJK input)
-
-- Auto-focus on the message box after sending and when the chat opens
-
-- Copy-to-clipboard buttons for the offer/answer codes
-
-- Two symmetrical sides: peerA (host, creates the offer) and peerB (guest, answers it)
-
-- Zero dependencies, zero build
 
 
 # How to use it
